@@ -1,13 +1,184 @@
+
 <!DOCTYPE html>
 <html lang="en">
- 
+
 <head>
-    <link rel="stylesheet" href="../../style.css">
-    <title>work 3</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="../../js/navbar.js" defer></script>
+
+    <title>Mathenator2000 | Portfolio</title>
 </head>
-<script src="../../navbar.js" defer></script><body>
+
+<body>
+
     <main-nav></main-nav>
 
-</body>
+    <main class="container">
 
+        <h1>Mathenator2000 - Geometry Calculator</h1>
+
+        <p>
+            A Python math program that calculates the area of
+            different geometric shapes using user input and
+            mathematical formulas.
+        </p>
+
+        <section>
+            <h2>Project Overview</h2>
+
+            <p>
+                Mathenator2000 is a Python-based geometry calculator
+                that allows users to calculate the area of circles
+                and rectangles. The program uses functions to organize
+                its calculations and provides an interactive menu
+                that lets users perform multiple calculations without
+                restarting the program.
+            </p>
+        </section>
+
+        <section>
+            <h2>Features</h2>
+
+            <ul>
+                <li>Calculates the area of circles.</li>
+                <li>Calculates the area of rectangles.</li>
+                <li>Uses an interactive menu system.</li>
+                <li>Allows users to perform multiple calculations.</li>
+                <li>Stores calculation results in a list.</li>
+                <li>Displays previous results when exiting.</li>
+                <li>Includes input options and a goodbye message.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Mathematical Formulas</h2>
+
+            <p><strong>Circle:</strong> Area = 3.14 × radius × radius</p>
+
+            <p><strong>Rectangle:</strong> Area = length × width</p>
+        </section>
+
+        <section>
+            <h2>Technologies Used</h2>
+
+            <ul>
+                <li>Python</li>
+                <li>Functions</li>
+                <li>While loops</li>
+                <li>Conditional statements</li>
+                <li>User input</li>
+                <li>Lists</li>
+                <li>Mathematical operations</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Python Source Code</h2>
+
+            <pre><code class="language-python">
+# Colton lafler 11/2/26
+# mathinator midterm test
+
+results = []
+
+
+# function to calculate the area of a circle
+def circle():
+    print("\n")
+    radius = float(input("What is the radius of the circle? "))
+    print()
+    area = 3.14 * radius * radius
+    answer = area
+    print("The area of the circle is", answer)
+    results.append("The area of the circle is " + str(answer))
+
+
+# function to calculate the area of a rectangle
+def rectangle():
+    print()
+    length = float(input("What is the length of the rectangle? "))
+    width = float(input("What is the width of the rectangle? "))
+    area = length * width
+    answer = area
+    print("The area of the rectangle is", answer)
+    results.append("The area of the rectangle is " + str(answer))
+
+
+# function to loop the program until the user wants to exit
+def loop():
+    while True:
+        print()
+        choice = input("Would you like to play again (y/n)? ")
+        print("\n")
+        if choice.lower() == "y":
+            print("Please choose from the following menu:")
+            print("1. Compute area of a circle")
+            print("2. Compute area of a rectangle")
+            menu()
+        elif choice.lower() == "n":
+            print("-------------------------")
+            print("A record of your results: ")
+            print(results)
+            break
+
+
+# function to welcome the user and display the menu
+def welcome():
+    print("Welcome to the Mathenator2000")
+    print()
+    print("Please choose from the following menu:")
+    print("  1. Compute area of a circle")
+    print("  2. Compute area of a rectangle")
+
+
+# function to display the menu and call a function based on user input
+def menu():
+    print()
+    choice = input("What is your choice? ")
+    if choice == "1":
+        circle()
+    elif choice == "2":
+        rectangle()
+    else:
+        print("\n")
+        print("Invalid selection.")
+
+
+# function to say goodbye to the user
+def goodbye():
+    print()
+    print("Thank you for using the Mathenator2000")
+
+
+# main function to run the program
+def main():
+    welcome()
+    menu()
+    loop()
+    goodbye()
+
+
+main()
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>What I Learned</h2>
+
+            <p>
+                Through this project, I practiced creating and
+                organizing Python functions, using while loops,
+                collecting user input, and working with lists.
+                I also applied mathematical formulas to solve
+                geometry problems and created an interactive
+                program that keeps track of calculation results.
+            </p>
+        </section>
+
+    </main>
+
+</body>
 </html>
