@@ -1,36 +1,63 @@
+
 <!DOCTYPE html>
 <html lang="en">
- 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="style.css">
     <script src="../js/navbar.js" defer></script>
-    <title>Resume</title>
+
+    <title>Resume | Colton Lafler</title>
 </head>
 
 <body>
+
     <main-nav></main-nav>
 
     <main class="container resume-page">
-        <h1>Resume</h1>
+
+        <h1>My Resume</h1>
+
+        <p>View or download my resume using the link below.</p>
 
         <a
-            href="https://docs.google.com/document/d/1FVz82h3pMqvGfM8jPpyGjksxV-5tna22Zi0juLd-50U/edit?usp=sharing"
+            href="https://docs.google.com/document/d/1FVz82h3pMqvGfM8jPpyGjksxV-5tna22Zi0juLd-50U/edit"
             class="btn btn-primary"
             target="_blank"
             rel="noopener noreferrer"
         >
-            Open Resume in Google Docs
+            View Resume in Google Docs
         </a>
 
-        <iframe
-            class="resume-preview"
-            src="https://docs.google.com/document/d/1FVz82h3pMqvGfM8jPpyGjksxV-5tna22Zi0juLd-50U/preview"
-            title="Colton Lafler Resume"
-            loading="lazy"
-        ></iframe>
-    </main>
-</body>
+        <section class="resume-section">
 
+            <h2>Resume Preview</h2>
+
+            <iframe
+                class="resume-preview"
+                src="https://docs.google.com/document/d/1FVz82h3pMqvGfM8jPpyGjksxV-5tna22Zi0juLd-50U/preview"
+                title="Colton Lafler's Resume Preview"
+                loading="lazy"
+                width="100%"
+                height="800"
+            ></iframe>
+
+            <p>
+                Having trouble viewing the resume?
+                <a
+                    href="https://docs.google.com/document/d/1FVz82h3pMqvGfM8jPpyGjksxV-5tna22Zi0juLd-50U/edit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Open it directly.
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
 </html>
