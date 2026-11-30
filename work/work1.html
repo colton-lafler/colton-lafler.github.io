@@ -1,13 +1,171 @@
+
 <!DOCTYPE html>
 <html lang="en">
- 
+
 <head>
-    <link rel="stylesheet" href="../../style.css">
-    <title>work 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="../../js/navbar.js" defer></script>
+
+    <title>URL Access Control System | Portfolio</title>
 </head>
-<script src="../../navbar.js" defer></script><body>
+
+<body>
+
     <main-nav></main-nav>
 
-</body>
+    <main class="container">
 
+        <h1>URL Access Control System</h1>
+
+        <p>
+            A Python cybersecurity project that simulates an
+            organization's web filtering system by checking URLs
+            against approved and denied website lists.
+        </p>
+
+        <section>
+            <h2>Project Overview</h2>
+
+            <p>
+                The URL Access Control System is a Python program
+                designed to simulate how organizations manage
+                website access. Users enter a URL, and the program
+                checks whether it appears on an approved or denied
+                list. Unknown URLs are automatically submitted for
+                review by the security team.
+            </p>
+        </section>
+
+        <section>
+            <h2>Features</h2>
+
+            <ul>
+                <li>Checks URLs against approved website lists.</li>
+                <li>Blocks URLs found on the denied list.</li>
+                <li>Flags unknown URLs for security review.</li>
+                <li>Records access attempts with timestamps.</li>
+                <li>Stores pending URLs in a review file.</li>
+                <li>Displays access decisions and explanations.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Technologies Used</h2>
+
+            <ul>
+                <li>Python</li>
+                <li>File handling</li>
+                <li>Pathlib</li>
+                <li>Datetime</li>
+                <li>Conditional statements</li>
+                <li>Lists and string manipulation</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Project Files</h2>
+
+            <ul>
+                <li><strong>approve.txt:</strong> Contains approved URLs.</li>
+                <li><strong>deny.txt:</strong> Contains blocked URLs.</li>
+                <li><strong>review.txt:</strong> Stores URLs waiting for review.</li>
+                <li><strong>log.txt:</strong> Records access attempts and timestamps.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Python Source Code</h2>
+
+            <pre><code class="language-python">
+# Colton Lafler - November 16, 2026
+# Check a URL against the organization lists and log the access decision.
+
+import datetime
+from pathlib import Path
+
+
+project_dir = Path(__file__).parent
+url = input("Enter a URL to access: ").strip()
+
+with (project_dir / "approve.txt").open("r") as file:
+    approved_urls = [line.strip() for line in file]
+
+with (project_dir / "deny.txt").open("r") as file:
+    denied_urls = [line.strip() for line in file]
+
+if url in approved_urls:
+    status = "approve"
+elif url in denied_urls:
+    status = "deny"
+else:
+    status = "review"
+
+timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+with (project_dir / "log.txt").open("a") as log_file:
+    log_file.write(f"{timestamp} - URL: {url} - STATUS: {status.upper()}\n")
+
+print()
+
+if status == "approve":
+    print("ACCESS GRANTED")
+    print("-" * 50)
+    print(f"       CONTENT FROM: {url}")
+    print("-" * 50)
+    print("This website has been verified as safe by your organization.")
+    print("Feel free to browse this content for business or educational purposes.")
+    print("Remember to follow the organization's acceptable use policy.")
+    print("-" * 50)
+
+elif status == "deny":
+    print("ACCESS DENIED")
+    print("-" * 50)
+    print(f"       BLOCKED URL: {url}")
+    print("-" * 50)
+    print("This website has been blocked by your organization's web filter.")
+    print("Reason: This URL is on the deny list.")
+    print("If you believe this is an error, please contact IT support.")
+    print("-" * 50)
+
+else:
+    with (project_dir / "review.txt").open("a") as review_file:
+        review_file.write(f"{url}\n")
+
+    print("URL UNDER REVIEW")
+    print("-" * 50)
+    print(f"       PENDING REVIEW: {url}")
+    print("-" * 50)
+    print("This website is not on the approve or deny lists.")
+    print("It has been submitted for review by the security team.")
+    print("Access is currently restricted until review is complete.")
+    print("Please check back later or contact IT if urgent access is needed.")
+    print("-" * 50)
+    print()
+    print("URL has been added to review.txt for security team review.")
+
+print()
+print("This access attempt has been logged to log.txt")
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>What I Learned</h2>
+
+            <p>
+                Through this project, I learned how organizations
+                can manage website access using allowlists and
+                blocklists. I practiced Python file handling,
+                working with external text files, using conditional
+                statements, and recording timestamps. I also
+                explored basic cybersecurity concepts related
+                to web filtering and access control.
+            </p>
+        </section>
+
+    </main>
+
+</body>
 </html>
