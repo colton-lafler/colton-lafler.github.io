@@ -1,13 +1,166 @@
+
 <!DOCTYPE html>
 <html lang="en">
- 
+
 <head>
-    <link rel="stylesheet" href="../../style.css">
-    <title>work 2</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="../../js/navbar.js" defer></script>
+
+    <title>Password Strength Analyzer | Portfolio</title>
 </head>
-<script src="../../navbar.js" defer></script><body>
+
+<body>
+
     <main-nav></main-nav>
 
-</body>
+    <main class="container">
 
+        <h1>Password Strength Analyzer</h1>
+
+        <p>
+            A Python cybersecurity project that evaluates password
+            strength based on length, uppercase letters, lowercase
+            letters, numbers, and special characters.
+        </p>
+
+        <section>
+            <h2>Project Overview</h2>
+
+            <p>
+                The Password Strength Analyzer is a Python program
+                that analyzes passwords and calculates a strength
+                score. It uses different criteria to determine how
+                strong a password is and generates a detailed report
+                showing the results.
+            </p>
+        </section>
+
+        <section>
+            <h2>Features</h2>
+
+            <ul>
+                <li>Checks password length.</li>
+                <li>Counts uppercase and lowercase letters.</li>
+                <li>Identifies numbers and special characters.</li>
+                <li>Calculates a password strength score.</li>
+                <li>Displays a detailed password analysis report.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Technologies Used</h2>
+
+            <ul>
+                <li>Python</li>
+                <li>Functions</li>
+                <li>Conditional statements</li>
+                <li>Loops</li>
+                <li>String manipulation</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Python Source Code</h2>
+
+            <pre><code class="language-python">
+# Colton Lafler 10/20/26
+# Asks the user to enter a password and tests its strength.
+
+def validate(password):
+    length = len(password)
+    uppercase = sum(1 for char in password if char.isupper())
+    lowercase = sum(1 for char in password if char.islower())
+    numbers = sum(1 for char in password if char.isdigit())
+    special = sum(1 for char in password if not char.isalnum())
+
+    if length < 8:
+        length_points = 0
+    elif length <= 15:
+        length_points = 5
+    else:
+        length_points = 8
+
+    if uppercase == 0:
+        upper_points = 0
+    elif uppercase == 1:
+        upper_points = 2
+    elif uppercase == 2:
+        upper_points = 4
+    else:
+        upper_points = 8
+
+    if lowercase == 0:
+        lower_points = 0
+    elif lowercase == 1:
+        lower_points = 2
+    elif lowercase == 2:
+        lower_points = 4
+    else:
+        lower_points = 8
+
+    if numbers == 0:
+        number_points = 0
+    elif numbers == 1:
+        number_points = 2
+    elif numbers == 2:
+        number_points = 4
+    else:
+        number_points = 8
+
+    if special == 0:
+        special_points = 0
+    elif special == 1:
+        special_points = 2
+    elif special == 2:
+        special_points = 4
+    else:
+        special_points = 8
+
+    total = (
+        length_points + upper_points + lower_points
+        + number_points + special_points
+    )
+
+    score = total / 40
+    percentage = score * 100
+
+    print("Password Analysis Report")
+    print("-------------------------")
+    print(f"LENGTH: {length_points} points ({length} characters)")
+    print(f"UPPERCASE: {upper_points} points ({uppercase} uppercase letter(s))")
+    print(f"LOWERCASE: {lower_points} points ({lowercase} lowercase letter(s))")
+    print(f"NUMBERS: {number_points} points ({numbers} number(s))")
+    print(f"SPECIAL CHARACTERS: {special_points} points ({special} special character(s))")
+    print()
+    print(f"Total Score: {score}")
+    print(f"Strength Percentage: {percentage}%")
+
+
+def main():
+    passw = input("Enter your password: ")
+    print()
+    validate(passw)
+
+
+main()
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>What I Learned</h2>
+
+            <p>
+                I learned how to use Python functions, conditional
+                statements, loops, and string methods to analyze
+                user input. I also learned more about password
+                security and the characteristics of stronger passwords.
+            </p>
+        </section>
+
+    </main>
+
+</body>
 </html>
