@@ -191,3 +191,39 @@ footer p {
   }
 
 }
+
+.resume-page {
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+
+.resume-page h1 {
+    margin-bottom: 15px;
+}
+
+.resume-section {
+    margin-top: 35px;
+}
+
+.resume-section h2 {
+    margin-bottom: 15px;
+}
+
+.resume-preview {
+    width: 100%;
+    height: 800px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+.resume-section p {
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .resume-preview {
+        height: 600px;
+    }
+}
+
