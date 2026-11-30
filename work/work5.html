@@ -1,14 +1,323 @@
+
 <!DOCTYPE html>
 <html lang="en">
- 
+
 <head>
-    <link rel="stylesheet" href="../../style.css">
-    <title>work 5</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="../navbar.js" defer></script>
+
+    <title>Typing Tester | Portfolio</title>
 </head>
-<!-- importing the navbar -->
-<script src="../../navbar.js" defer></script><body>
+
+<body>
     <main-nav></main-nav>
 
+    <main class="container">
+
+        <h1>Python Typing Tester</h1>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>
+                The Typing Tester is a Python program that gives users sentences
+                to type and calculates their typing speed and accuracy.
+                It uses a timer to measure how long the user takes to finish.
+            </p>
+        </section>
+
+        <section>
+            <h2>Features</h2>
+            <ul>
+                <li>Randomly selects sentences for typing practice.</li>
+                <li>Requires the user to type "ready" before starting.</li>
+                <li>Measures typing time with a timer.</li>
+                <li>Calculates words per minute (WPM).</li>
+                <li>Calculates typing accuracy and errors.</li>
+                <li>Allows users to practice multiple sentences.</li>
+                <li>Prevents sentences from repeating during one run.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Technologies Used</h2>
+            <ul>
+                <li>Python</li>
+                <li>Random module</li>
+                <li>Time module</li>
+                <li>Subprocess module</li>
+                <li>OS module</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>How It Works</h2>
+            <p>
+                The program chooses a random sentence and displays it.
+                The user types "ready" to begin the test. A timer starts
+                when they enter their sentence. Afterward, the program
+                compares the typed text with the original sentence and
+                calculates typing speed, accuracy, and errors.
+            </p>
+        </section>
+
+        <section>
+            <h2>Python Source Code</h2>
+
+            <pre><code class="language-python"># Colton lafler 11/9/26
+# Give the user a sentence to type and then calculate their speed and accuracy.
+# AI used to generate sentences and helped design some aspects like accuracy calculation
+# USED: github copilot
+
+import os
+import random
+import subprocess
+import time
+
+# sentences to use for the typing test.
+sentences = [
+    "Practice typing every day.",
+    "Python makes problem solving fun.",
+    "Focus helps you type with care.",
+    "Slow down to improve accuracy.",
+    "Small steps can lead to big changes.",
+    "The quick brown fox jumps over the lazy dog.",
+    "Learning a new skill takes time and patience.",
+    "Keep your eyes on the screen as you type.",
+    "Take a deep breath and do your best.",
+    "Clear thoughts make clear writing.",
+    "Good habits grow stronger with practice.",
+    "Today is a great day to learn something new.",
+    "A calm mind can help you stay focused.",
+    "Try to make each keystroke count.",
+    "Reading often helps build a strong vocabulary.",
+    "Mistakes are part of learning something new.",
+    "Stay steady and keep moving forward.",
+    "A friendly smile can brighten someone's day.",
+    "Careful work is worth taking time to do.",
+    "Every practice round helps you improve.",
+    "The best way to learn is to keep trying.",
+    "Write one word at a time and stay relaxed.",
+    "A curious mind is always ready to explore.",
+    "Strong skills come from regular practice.",
+    "Be patient and celebrate your progress.",
+    "A good book can take you on an adventure.",
+    "Teamwork helps everyone reach a goal.",
+    "Fresh ideas can start with one small question.",
+    "Keep practicing and trust what you have learned.",
+    "A quiet place can make it easier to concentrate.",
+    "The morning sun warmed the garden after a cool night.",
+    "Please bring a notebook, two pencils, and a bottle of water.",
+    "What time does the library close on Friday?",
+    "Remember to save your work before you shut down the computer.",
+    "My favorite color is blue, but I also like green.",
+    "The train leaves at 8:45, so we should arrive early.",
+    "Did you know that a year has 12 months?",
+    "When the rain stopped, a bright rainbow appeared.",
+    "First, read the instructions; then begin the activity.",
+    "Small changes can make a big difference over time.",
+    "The recipe needs 3 eggs, 1 cup of milk, and a little sugar.",
+    'She said, "I will meet you near the front entrance."',
+    "Turn left at the next street and look for the red sign.",
+    "On Saturday, we visited the market and bought fresh apples.",
+    "A good question can lead to an interesting conversation.",
+    "The package arrived at 10:30 a.m. on Tuesday.",
+    "Before crossing the street, stop and look both ways.",
+    "Would you rather read a mystery or watch a comedy?",
+    "The team scored 24 points during the final game.",
+    "Please check your spelling, punctuation, and spaces.",
+    "After lunch, I finished my homework and cleaned my desk.",
+    "The small café serves warm bread and fresh coffee.",
+    "If you make a mistake, stay calm and keep going.",
+    "The old clock chimed softly as evening settled over town.",
+    "Please remember your umbrella; the forecast calls for rain.",
+    "Our class planted 12 seeds beside the sunny window.",
+    "A gentle breeze moved the curtains in the open room.",
+    "Can you find the blue folder on the top shelf?",
+    "The music started, and everyone joined the dance.",
+    "Fresh vegetables make a colorful and healthy meal.",
+    "At 6:15, the bus will stop outside the station.",
+    "My brother built a wooden birdhouse in the backyard.",
+    "Check the address twice before sending your letter.",
+    "The museum displays paintings from many different eras.",
+    "We packed sandwiches, oranges, and juice for the trip.",
+    "A short walk can help clear your mind.",
+    "The little dog wagged its tail when we came home.",
+    "Write your name at the top of the page.",
+    "Could you please pass the salt and pepper?",
+    "The new puzzle has 500 pieces and a bright picture.",
+    "Every afternoon, the neighbors water their garden.",
+    "The stars looked especially bright after the storm.",
+    "I found a useful guide to local hiking trails.",
+    "Please turn off the lights when you leave the room.",
+    "The bakery opens at 7:00 and closes at 5:30.",
+    "A warm coat is helpful on a chilly morning.",
+    "We followed the map to a quiet lake in the woods.",
+    "The little shop sells postcards, notebooks, and pens.",
+    "Try a new recipe and share it with a friend.",
+    "The coach gave clear directions before practice began.",
+    "My favorite season is autumn because of the colorful leaves.",
+    "A clean workspace makes it easier to find what you need.",
+    "The concert begins at 7:30; please arrive on time.",
+    "He carefully measured 8 inches of blue ribbon.",
+    "The package was light, but the box was very large.",
+    "We watched the clouds drift slowly across the sky.",
+    "Add a pinch of salt, then stir the soup gently.",
+    "The garden gate was open, so the cat slipped outside.",
+    "This notebook has 80 pages and a sturdy cover.",
+    "Would you like tea, coffee, or a glass of water?",
+    "The children made a paper airplane and tested how far it flew.",
+    "A simple plan can make a busy day feel easier.",
+    "Please place the clean dishes in the cupboard.",
+    "The wind picked up just before the rain began.",
+    "A bright sign marked the entrance to the nature trail.",
+    "We need 4 chairs, 2 tables, and one large rug.",
+    "She opened the window to let in some fresh air.",
+    "The train crossed the bridge and entered the city.",
+    "Remember to charge your phone before the long drive.",
+    "The library has a quiet room for reading and studying.",
+    "I enjoy listening to the birds early in the morning.",
+    "The recipe says to bake the bread for 25 minutes.",
+    "Please bring a jacket in case the weather changes.",
+    "We took a photograph near the old stone fountain.",
+    "A good night's sleep can improve your mood and focus.",
+    "The red bicycle leaned against the wooden fence.",
+    "Can you solve this riddle before the timer ends?",
+    "The farmer brought fresh corn and tomatoes to the market.",
+    "Use a ruler to draw a straight line across the paper.",
+    "The little boat rocked gently beside the dock.",
+    'I saved the document as "Typing Practice" on my computer.',
+    "The store offers a 10% discount on books this week.",
+    "After the game, both teams thanked the referee.",
+    "The hallway was quiet except for a ticking clock.",
+    "Please add your comments below the final paragraph.",
+    "A colorful kite floated high above the open field.",
+    "We arrived early and found seats near the front.",
+    "The recipe calls for two cups of flour and one egg.",
+    "Take your time, read carefully, and type each word.",
+    "The yellow taxi stopped beside the corner café.",
+    "A small notebook is useful for writing down ideas.",
+    "The hikers reached the lookout just before sunset.",
+    "Please check that every window is closed before you go.",
+    "The team practiced every Tuesday and Thursday at 4:00.",
+    "She chose a quiet table near the large window.",
+    "The tiny seed grew into a tall sunflower.",
+    "Put the keys in a safe place when you get home.",
+    "The morning announcements begin at 8:20 each day.",
+    "A friendly greeting can make someone feel welcome.",
+    "We found the answer by reading the question again.",
+    "The blue suitcase has a silver tag on its handle.",
+    "Please wait here until your name is called.",
+    "A steady pace can help you finish the race.",
+    "The garden needs sunlight, water, and good soil.",
+    "I heard the kettle whistle from the other room.",
+    "Bring your library card if you want to borrow a book.",
+    "The small boat carried 6 people across the river.",
+    "Let's meet at the park entrance at noon.",
+    "The artist mixed red and yellow paint to make orange.",
+    "A clear message is easier to understand and remember.",
+    "The clock showed 9:05 when the meeting began.",
+    "Put the finished papers in a neat stack on the desk.",
+    "We took turns choosing songs for the road trip.",
+    "The bright moon appeared above the quiet neighborhood.",
+    "Before you print, check the page numbers and margins.",
+    "The striped umbrella kept us dry during the shower.",
+    "Please return the borrowed books by next Monday.",
+    "A little practice each week can build lasting skills.",
+    "The delivery driver left the box beside the front door.",
+    "Can you type this sentence without looking at the keys?",
+    "Our picnic basket held crackers, cheese, grapes, and juice."
+]
+
+
+def run_test():
+    # Clear previous output so the prompt starts near the top of the console.
+    subprocess.run(["cmd", "/c", "cls"], check=False)
+
+    # Check if there are any sentences left to practice.
+    if not sentences:
+        print("There are no sentences left to practice.")
+        return
+
+    # Pick a prompt for this round of the typing test.
+    sentence = random.choice(sentences)
+
+    print("=== Typing Test ===")
+    print("Type this sentence:")
+    print(sentence)
+
+    # Wait until the user types "ready" before starting the test.
+    while input('Type "ready" to start: ').strip().lower() != "ready":
+        print('Please type "ready" to begin.')
+    print("Go!")
+
+    # Use a accurate timer and start it only after the countdown.
+    start_time = time.perf_counter()
+    typed_text = input("> ")
+    elapsed_seconds = time.perf_counter() - start_time
+
+    # Remove this prompt so it cannot be selected again during this run.
+    sentences.remove(sentence)
+
+    # Count characters that match the prompt at the same position.
+    matching_characters = 0
+    for index in range(min(len(sentence), len(typed_text))):
+        if sentence[index] == typed_text[index]:
+            matching_characters += 1
+
+    # Include extra or missing characters when calculating errors.
+    total_characters = max(len(sentence), len(typed_text))
+    errors = total_characters - matching_characters
+    accuracy = matching_characters / total_characters * 100
+
+    # A standard typing word is estimated as five characters.
+    words_per_minute = len(typed_text) / 5 / (elapsed_seconds / 60)
+
+    # print the results of the typing test.
+    print()
+    print("Results")
+    print("-------")
+    print(f"Time: {elapsed_seconds:.2f} seconds")
+    print(f"Speed: {words_per_minute:.1f} words per minute")
+    print(f"Accuracy: {accuracy:.1f}%")
+    print(f"Errors: {errors}")
+
+
+def main():
+    # Run the test again while the user answers yes.
+    print("======================")
+    print("Welcome to the Typing Tester!")
+    print("======================")
+
+    run_test()
+    while sentences:
+        play_again = input("\nWould you like to try another sentence? (y/n): ").lower()
+        if play_again != "y" and play_again != "yes":
+            break
+        run_test()
+
+    if not sentences:
+        print("\nYou have practiced every sentence!")
+
+    print("\nThanks for using the Typing Tester!")
+
+
+main()</code></pre>
+        </section>
+
+        <section>
+            <h2>What I Learned</h2>
+            <p>
+                This project helped me practice Python functions, loops,
+                lists, random selection, and working with time. I also learned
+                how to compare strings character by character to calculate
+                typing accuracy and errors.
+            </p>
+        </section>
+
+    </main>
 </body>
 
 </html>
