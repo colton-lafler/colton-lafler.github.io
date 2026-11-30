@@ -2,13 +2,35 @@
 <html lang="en">
  
 <head>
-    <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="../js/navbar.js" defer></script>
     <title>Resume</title>
 </head>
 
-<script src="../../navbar.js" defer></script><body>
+<body>
     <main-nav></main-nav>
 
+    <main class="container resume-page">
+        <h1>Resume</h1>
+
+        <a
+            href="https://docs.google.com/document/d/1FVz82h3pMqvGfM8jPpyGjksxV-5tna22Zi0juLd-50U/edit?usp=sharing"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Open Resume in Google Docs
+        </a>
+
+        <iframe
+            class="resume-preview"
+            src="https://docs.google.com/document/d/1FVz82h3pMqvGfM8jPpyGjksxV-5tna22Zi0juLd-50U/preview"
+            title="Colton Lafler Resume"
+            loading="lazy"
+        ></iframe>
+    </main>
 </body>
 
 </html>
