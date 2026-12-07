@@ -7,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="../style.css">
-    <script src="../navbar.js" defer></script>
+    <script src="../../js/navbar.js" defer></script>
 
-    <title>Password Strength Analyzer | Portfolio</title>
+    <title>Sony Pictures Hack | Portfolio</title>
 </head>
 
 <body>
@@ -18,146 +18,121 @@
 
     <main class="container">
 
-        <h1>Password Strength Analyzer</h1>
+        <h1>The 2014 Sony Pictures Hack</h1>
 
         <p>
-            A Python cybersecurity project that evaluates password
-            strength based on length, uppercase letters, lowercase
-            letters, numbers, and special characters.
+            A cybersecurity research project examining the 2014
+            Sony Pictures cyberattack, its impacts, the methods
+            involved, and the security improvements made afterward.
         </p>
 
         <section>
             <h2>Project Overview</h2>
 
             <p>
-                The Password Strength Analyzer is a Python program
-                that analyzes passwords and calculates a strength
-                score. It uses different criteria to determine how
-                strong a password is and generates a detailed report
-                showing the results.
+                This project explores the 2014 Sony Pictures hack,
+                which involved the hacker group known as Guardians
+                of Peace. The attackers used destructive malware
+                to erase company data, deploy ransomware, and leak
+                unreleased movies and confidential information.
             </p>
         </section>
 
         <section>
-            <h2>Features</h2>
+            <h2>What Happened?</h2>
+
+            <p>
+                The Guardians of Peace attacked Sony's servers,
+                destroying data and releasing sensitive company
+                information. The attack also exposed unreleased
+                films and confidential documents.
+            </p>
+        </section>
+
+        <section>
+            <h2>Impacts of the Attack</h2>
 
             <ul>
-                <li>Checks password length.</li>
-                <li>Counts uppercase and lowercase letters.</li>
-                <li>Identifies numbers and special characters.</li>
-                <li>Calculates a password strength score.</li>
-                <li>Displays a detailed password analysis report.</li>
+                <li>Financial losses for Sony.</li>
+                <li>Damage to the company's reputation.</li>
+                <li>Decreased shareholder confidence.</li>
+                <li>Exposure of confidential company information.</li>
+                <li>Estimated damages of $15 million, according to my presentation.</li>
             </ul>
         </section>
 
         <section>
-            <h2>Technologies Used</h2>
+            <h2>Security Measures</h2>
+
+            <p>
+                My presentation examined several security measures
+                that could help prevent, detect, and respond to
+                similar attacks.
+            </p>
 
             <ul>
-                <li>Python</li>
-                <li>Functions</li>
-                <li>Conditional statements</li>
-                <li>Loops</li>
-                <li>String manipulation</li>
+                <li>Stronger phishing protection.</li>
+                <li>Privilege and access controls.</li>
+                <li>Network monitoring.</li>
+                <li>Malware protection.</li>
+                <li>Data encryption.</li>
+                <li>Security testing and vulnerability assessments.</li>
             </ul>
         </section>
 
         <section>
-            <h2>Python Source Code</h2>
+            <h2>What Changed Afterward?</h2>
 
-            <pre><code class="language-python">
-# Colton Lafler 10/20/26
-# Asks the user to enter a password and tests its strength.
+            <p>
+                Sony revised its cybersecurity protocols and
+                increased employee training. There was a renewed
+                focus on recognizing phishing attempts, conducting
+                frequent security audits, and performing penetration
+                tests to identify vulnerabilities.
+            </p>
+        </section>
 
-def validate(password):
-    length = len(password)
-    uppercase = sum(1 for char in password if char.isupper())
-    lowercase = sum(1 for char in password if char.islower())
-    numbers = sum(1 for char in password if char.isdigit())
-    special = sum(1 for char in password if not char.isalnum())
+        <section>
+            <h2>Technologies and Topics</h2>
 
-    if length < 8:
-        length_points = 0
-    elif length <= 15:
-        length_points = 5
-    else:
-        length_points = 8
-
-    if uppercase == 0:
-        upper_points = 0
-    elif uppercase == 1:
-        upper_points = 2
-    elif uppercase == 2:
-        upper_points = 4
-    else:
-        upper_points = 8
-
-    if lowercase == 0:
-        lower_points = 0
-    elif lowercase == 1:
-        lower_points = 2
-    elif lowercase == 2:
-        lower_points = 4
-    else:
-        lower_points = 8
-
-    if numbers == 0:
-        number_points = 0
-    elif numbers == 1:
-        number_points = 2
-    elif numbers == 2:
-        number_points = 4
-    else:
-        number_points = 8
-
-    if special == 0:
-        special_points = 0
-    elif special == 1:
-        special_points = 2
-    elif special == 2:
-        special_points = 4
-    else:
-        special_points = 8
-
-    total = (
-        length_points + upper_points + lower_points
-        + number_points + special_points
-    )
-
-    score = total / 40
-    percentage = score * 100
-
-    print("Password Analysis Report")
-    print("-------------------------")
-    print(f"LENGTH: {length_points} points ({length} characters)")
-    print(f"UPPERCASE: {upper_points} points ({uppercase} uppercase letter(s))")
-    print(f"LOWERCASE: {lower_points} points ({lowercase} lowercase letter(s))")
-    print(f"NUMBERS: {number_points} points ({numbers} number(s))")
-    print(f"SPECIAL CHARACTERS: {special_points} points ({special} special character(s))")
-    print()
-    print(f"Total Score: {score}")
-    print(f"Strength Percentage: {percentage}%")
-
-
-def main():
-    passw = input("Enter your password: ")
-    print()
-    validate(passw)
-
-
-main()
-            </code></pre>
+            <ul>
+                <li>Cybersecurity</li>
+                <li>Destructive malware</li>
+                <li>Ransomware</li>
+                <li>Phishing</li>
+                <li>Network security</li>
+                <li>Data protection</li>
+                <li>Incident response</li>
+            </ul>
         </section>
 
         <section>
             <h2>What I Learned</h2>
 
             <p>
-                I learned how to use Python functions, conditional
-                statements, loops, and string methods to analyze
-                user input. I also learned more about password
-                security and the characteristics of stronger passwords.
+                Through this project, I learned about the effects
+                of major cyberattacks on businesses and the
+                importance of cybersecurity. I explored how malware
+                can damage computer systems, expose confidential
+                information, and affect a company's reputation.
+                I also learned why employee training, security
+                monitoring, and regular testing are important.
             </p>
+        </section>
+
+        <section>
+            <h2>Original Presentation</h2>
+
+            <p>
+                View my original PowerPoint presentation about
+                the 2014 Sony Pictures hack.
+            </p>
+
+            <a href="Sony%202014%20hack.pptx"
+            class="btn btn-primary"
+            target="_blank">
+                View PowerPoint
+            </a>
         </section>
 
     </main>
